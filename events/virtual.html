@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Virtual Keyboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: #f7f7f7;
+    }
+
+    .keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 15px;
+      border: 2px solid #8b5d5d;
+      border-radius: 20px;
+      background: white;
+      margin: 0 auto;
+      max-width: 650px;
+      justify-content: center;
+    }
+
+    .key {
+      padding: 10px 15px;
+      border: 2px solid #b81818;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 16px;
+      background-color: #260ac5;
+      text-align: center;
+      text-transform: uppercase;
+      min-width: 40px;
+      cursor: default;
+      transition: background-color 0.1s ease;
+    }
+
+    .key.active {
+      background-color: #ffeb3b;
+      box-shadow: 0 0 5px #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Virtual Keyboard</h2>
+  <p>Press any key on your keyboard to highlight it below:</p>
+  <div class="keyboard" id="keyboard"></div>
+
+  <script>
+    const keyboardContainer = document.getElementById("keyboard");
+
+    // Define the keys layout
+    const keys = [
+      ..."1234567890",
+      ..."qwertyuiop",
+      ..."asdfghjkl",
+      ..."zxcvbnm",
+      "space", "enter", "backspace"
+    ];
+
+    // Create key elements
+    keys.forEach(key => {
+      const keyBtn = document.createElement("div");
+      keyBtn.classList.add("key");
+
+      // Special symbols
+      if (key === "space") {
+        keyBtn.textContent = "␣";
+      } else if (key === "enter") {
+        keyBtn.textContent = "↵";
+      } else if (key === "backspace") {
+        keyBtn.textContent = "⌫";
+      } else {
+        keyBtn.textContent = key;
+      }
+
+      keyBtn.setAttribute("data-key", key);
+      keyboardContainer.appendChild(keyBtn);
+    });
+
+    // Add highlight on keydown
+    document.addEventListener("keydown", (event) => {
+      const pressedKey = event.key.toLowerCase();
+      const allKeys = document.querySelectorAll(".key");
+      allKeys.forEach(k => k.classList.remove("active"));
+
+      allKeys.forEach(k => {
+        const dataKey = k.getAttribute("data-key");
+
+        if (
+          dataKey === pressedKey ||
+          (pressedKey === " " && dataKey === "space") ||
+          (event.key === "Enter" && dataKey === "enter") ||
+          (event.key === "Backspace" && dataKey === "backspace")
+        ) {
+          k.classList.add("active");
+        }
+      });
+    });
+
+    // Remove highlight when key is released
+    document.addEventListener("keyup", () => {
+      document.querySelectorAll(".key").forEach(k => k.classList.remove("active"));
+    });
+  </script>
+
+</body>
+</html>

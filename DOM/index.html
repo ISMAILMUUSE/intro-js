@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+<body>
+
+  <h1 id="theUnluckyOne">I love London (I wrote this code manually)</h1>
+
+  <script>
+    Create 2 new <h1> elements and append them
+    for (let i = 0; i < 2; i++) {
+      let anotherH1 = document.createElement('h1');
+      anotherH1.textContent = "I love London (I wrote this code in JS)";
+      anotherH1.style.color = "red";
+      document.body.appendChild(anotherH1);
+    }
+
+    // Create a new <p> element and append it
+    let anotherP = document.createElement('p');
+    anotherP.textContent = "I love London (I wrote this code in JS)";
+    anotherP.style.color = "blue";
+    document.body.appendChild(anotherP);
+
+    // Modify the existing <h1> with id="theUnluckyOne"
+    let h1 = document.getElementById("theUnluckyOne");
+    // document.body.removeChild(h1); // (optional) remove original h1
+    h1.style.color = "green";
+    h1.innerHTML = "I love Somalia <p>ok</p>";
+
+    alert ("Hello welcome to my web")
+
+    let onahterh3 = document.greteElemet("h3");
+    onatherh3.textcontebt = ( "i am a student from somalia livin in kenya");
+    onatherh3.style.color = blue;
+    document.body.appendChild(onatherh3);
+  </script>
+
+
+</body>
+</html>
+
